@@ -13,6 +13,10 @@ data/tickets.db
 data/chroma/
 logs/
 
+# 数据分析模块的原始公开数据体积较大，不提交；
+# manifest.json、processed/insights.json、报告和图表会提交，便于复核。
+data/external/olist/raw/
+
 # 测试与静态检查缓存
 .pytest_cache/
 .coverage
@@ -25,3 +29,4 @@ htmlcov/
 _resume_*/
 _resume_tmp_*
 build_resume.py
+.dsh-acl-recovery/

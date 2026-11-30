@@ -123,7 +123,7 @@ def context(question: str, top_k: int = 3) -> str:
     selected = retrieve(question, top_k=top_k)
     lines = [
         "【本轮 Skill 候选范围】",
-        "只使用本轮传入的候选工具；若候选工具无法解决问题，说明原因并转人工，不要臆造工具。",
+        "只使用本轮传入的候选工具；若无法解决，说明限制并建议联系人工核实。没有转接执行结果不能声称已转人工，不要臆造工具。",
     ]
     lines.extend(
         f"- {spec.name}（场景：{spec.scene}，风险：{spec.risk}，需要实体：{','.join(spec.required_entities) or '无'}）"

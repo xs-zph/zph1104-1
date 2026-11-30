@@ -67,8 +67,15 @@ def check_required_files() -> list[str]:
         ".env.example",
         "pytest.ini",
         "requirements-dev.txt",
+        "requirements-analysis.txt",
         "scripts/evaluate_router.py",
+        "scripts/fetch_market_data.py",
+        "scripts/build_market_insights.py",
+        "analysis/__init__.py",
+        "analysis/metrics.py",
         "data/eval_router_cases.jsonl",
+        "data/external/olist/manifest.json",
+        "data/external/olist/processed/insights.json",
         ".github/workflows/ci.yml",
     )
     return [f"缺少发布文件: {name}" for name in required if not (ROOT / name).exists()]

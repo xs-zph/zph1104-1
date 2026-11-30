@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>经理仪表盘 - AI 工单系统</title>
-  <link rel="stylesheet" href="/static/style.css?v=20260909-3" />
+  <link rel="stylesheet" href="/static/style.css?v=20261123-market8" />
 </head>
 <body class="admin-body">
   <header class="navbar"><div class="navbar-inner">
@@ -16,6 +16,7 @@
       <div class="dashboard-hero-copy"><p class="eyebrow">OPERATIONS / LIVE VIEW</p><h1>客服运营驾驶舱</h1><p>从总量、分流到人工效率，快速看见今天的服务压力。</p></div>
       <div class="dashboard-command-bar">
         <label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboard-filter" type="search" placeholder="筛选坐席或分类" autocomplete="off" /></label>
+        <a class="btn btn-ghost dashboard-market-link" href="#market-insights-section"><span aria-hidden="true">▤</span>数据洞察</a>
         <button class="btn btn-ghost dashboard-refresh" id="refresh-dashboard-btn" type="button"><span aria-hidden="true">↻</span>刷新数据</button>
       </div>
     </section>
@@ -45,7 +46,34 @@
     <section class="dashboard-card rag-quality-card"><div class="panel-head"><div><span class="section-index">05 / RETRIEVAL QUALITY</span><h2 class="panel-title">知识库检索质量</h2><p class="panel-desc">离线评测集与线上 FAQ 缓存效果。</p></div><span class="panel-tip" id="rag-eval-count">评测集加载中</span></div><div class="rag-quality-grid"><div class="rag-quality-metrics"><div class="rag-quality-metric"><span>Recall@5</span><strong id="rag-recall">-</strong><small>候选召回能力</small></div><div class="rag-quality-metric"><span>Precision@1</span><strong id="rag-precision-1">-</strong><small>最终答案命中率</small></div><div class="rag-quality-metric"><span>Precision@3</span><strong id="rag-precision-3">-</strong><small>候选集合纯度</small></div><div class="rag-quality-metric"><span>FAQ 命中率</span><strong id="rag-hit-rate">-</strong><small>问题直接命中知识库</small></div><div class="rag-quality-metric"><span>边界保护率</span><strong id="rag-guard-rate">-</strong><small>实时问题不误命中 FAQ</small></div><div class="rag-quality-metric"><span>LLM 节省次数</span><strong id="rag-llm-saved">-</strong><small>按请求去重</small></div><div class="rag-quality-metric"><span>直接回答率</span><strong id="rag-direct-rate">-</strong><small>缓存或向量直接命中</small></div></div><div class="cache-orbit-stage"><div class="cache-orbit"><div class="cache-orbit-core"><strong id="rag-cache-rate">-</strong><span>缓存命中</span></div></div><div class="cache-orbit-label"><i></i><span>本地 <b id="rag-memory-hit">0</b></span><i></i><span>Redis <b id="rag-redis-hit">0</b></span><i></i><span>语义 <b id="rag-semantic-hit">0</b></span><i></i><span>向量 <b id="rag-vector-hit">0</b></span></div></div></div></section>
     <section class="dashboard-card manager-panel dashboard-stats-card"><div class="panel-head"><div><span class="section-index">06 / SIGNALS</span><h2 class="panel-title">运营信号</h2><p class="panel-desc">高频问题与客户反馈标签。</p></div></div><div class="manager-stats" id="manager-stats"><div class="empty">加载中...</div></div></section>
     <section class="dashboard-card after-sale-queue-card"><div class="panel-head"><div><span class="section-index">07 / AFTER-SALE CONTROL</span><h2 class="panel-title">售后申请追踪</h2><p class="panel-desc">按申请类型和处理状态查看真实业务记录。</p></div><span class="panel-tip" id="after-sale-count">加载中</span></div><div class="after-sale-queue-toolbar"><select id="manager-after-sale-type"><option value="">全部类型</option><option value="cancel">取消订单</option><option value="return">退货申请</option><option value="refund">退款申请</option><option value="repair">维修申请</option></select><select id="manager-after-sale-status"><option value="">全部状态</option><option value="draft">信息收集中</option><option value="pending_confirmation">等待确认</option><option value="processing">处理中</option><option value="completed">已完成</option><option value="failed">处理失败</option><option value="rejected">已拒绝</option><option value="cancelled">已取消</option></select><input id="manager-after-sale-order" placeholder="按订单号查找" autocomplete="off" /><button class="btn btn-ghost" id="refresh-after-sale-btn" type="button">查询</button></div><div id="manager-after-sale-list" class="after-sale-queue-list"><div class="empty">加载中...</div></div><div id="manager-after-sale-audit" class="after-sale-audit-panel hidden"></div></section>
+    <section class="dashboard-card market-insights-card" id="market-insights-section">
+      <div class="panel-head">
+        <div><span class="section-index">08 / SERVICE ANALYTICS</span><h2 class="panel-title">客服运营数据洞察</h2><p class="panel-desc">公开订单事件已展开为本系统的订单状态、7 类工单、售后类型和处理角色，用于校准客服路由与 FAQ 优先级。</p></div>
+        <span class="panel-tip" id="market-period">加载中</span>
+      </div>
+      <div class="market-kpi-grid" aria-label="客服运营数据分析指标">
+        <div class="market-kpi"><span>SAMPLE ORDERS</span><strong id="market-orders">-</strong><small id="market-orders-foot">外部真实数据</small></div>
+        <div class="market-kpi"><span>AVG REVIEW</span><strong id="market-review">-</strong><small>满分 5 分</small></div>
+        <div class="market-kpi"><span>LOW SCORE</span><strong id="market-low-score">-</strong><small>评分 ≤ 2</small></div>
+        <div class="market-kpi"><span>LOGISTICS LATE</span><strong id="market-late">-</strong><small>晚于预计送达</small></div>
+        <div class="market-kpi"><span>SEVERE LATE</span><strong id="market-severe-late">-</strong><small>延迟 ≥ 8 天</small></div>
+        <div class="market-kpi"><span>PEAK MONTH</span><strong id="market-peak">-</strong><small id="market-peak-foot">完整月份</small></div>
+      </div>
+      <div class="market-status-row" id="market-status-row" aria-label="系统订单状态分布"><div class="empty">订单状态加载中...</div></div>
+      <div class="market-grid">
+        <article class="market-panel"><div class="market-panel-head"><h3>交付延迟与满意度</h3><span>延迟越久，差评越集中</span></div><div id="market-delay-impact" class="market-table-wrap"><div class="empty">加载中...</div></div></article>
+        <article class="market-panel"><div class="market-panel-head"><h3>售后热点商品分组</h3><span>订单量 × 差评率</span></div><div id="market-priority-categories" class="market-priority-list"><div class="empty">加载中...</div></div></article>
+      </div>
+      <div class="market-grid">
+        <article class="market-panel"><div class="market-panel-head"><h3>履约阶段耗时</h3><span>中位耗时 · 延迟 vs 准时</span></div><div id="market-fulfillment" class="market-stage-list"><div class="empty">加载中...</div></div></article>
+        <article class="market-panel"><div class="market-panel-head"><h3>评价提交时延</h3><span>不等同于人工响应时长</span></div><div id="market-review-response" class="market-response-list"><div class="empty">加载中...</div></div></article>
+      </div>
+      <article class="market-panel market-intents-panel"><div class="market-panel-head"><h3>系统服务事件表</h3><span>关联事件量 ≠ 实际工单量</span></div><div id="market-service-intents" class="market-intents"><div class="empty">加载中...</div></div></article>
+      <article class="market-panel market-trend-panel"><div class="market-panel-head"><h3>月度订单与延迟率</h3><span>2017-01 至 2018-08 完整月份</span></div><div id="market-monthly-trend" class="market-trend"><div class="empty">加载中...</div></div><div class="chart-legend market-legend"><span><i class="chart-dot market-orders-dot"></i>订单量</span><span><i class="chart-dot market-late-dot"></i>延迟率</span></div></article>
+      <article class="market-panel"><div class="market-panel-head"><h3>对客服系统的落地建议</h3><span>由数据指标直接推导</span></div><ol id="market-recommendations" class="market-recommendations"><li class="empty">加载中...</li></ol></article>
+      <div class="market-provenance" id="market-provenance"><div class="empty">数据来源加载中...</div></div>
+    </section>
   </main>
-  <script src="/static/manager.js?v=20260910-after-sale-retry"></script>
+  <script src="/static/manager.js?v=20261123-market8"></script>
 </body>
 </html>

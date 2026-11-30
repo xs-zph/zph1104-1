@@ -31,7 +31,7 @@ from fastapi import Cookie, Depends, FastAPI, File, Form, Header, HTTPException,
 from fastapi.responses import FileResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from app import after_sale, auth, config, db, document_ingest, events, feedback, memory, metrics, ocr, privacy, profile, rag, redis_store, router, sla, vision, wechat
+from app import after_sale, auth, config, db, document_ingest, events, feedback, insights, memory, metrics, ocr, privacy, profile, rag, redis_store, router, sla, vision, wechat
 from app.config import setup_logging
 from app.schemas import AfterSaleAnnotationRequest, AfterSaleRequestSubmit, AfterSaleRetryRequest, FAQCreate, FAQUpdate, FeedbackRequest, FeedbackTagRequest, LoginOut, LoginRequest, ManagedPasswordReset, ManagedUserCreate, ManagedUserUpdate, OrderCreate, OrderUpdate, PasswordResetChallengeRequest, PasswordResetRequest, PhoneCodeSendRequest, PhoneCodeVerifyRequest, ProfileFactUpdate, RegisterRequest, ResolveRequest, ReturnRequestSubmit, TicketAssignRequest, TicketCreate, TicketStatusRequest
 
@@ -111,30 +111,38 @@ async def request_id_middleware(request: Request, call_next):
 
 # ---------------- 网页界面 ----------------
 
+def _page(name: str) -> FileResponse:
+    """返回页面 HTML，并禁止浏览器缓存，避免重启后仍展示旧版界面。"""
+    return FileResponse(
+        str(config.BASE_DIR / "templates" / name),
+        headers={"Cache-Control": "no-store, max-age=0"},
+    )
+
+
 @app.get("/", include_in_schema=False)
 def chat_page(user: dict | None = Depends(auth.get_current_user)):
     """聊天式 AI 客服界面。"""
     if user is None:
         return RedirectResponse("/login", status_code=303)
-    return FileResponse(str(config.BASE_DIR / "templates" / "index.html"))
+    return _page("index.html")
 
 
 @app.get("/login", include_in_schema=False)
 def login_page():
     """登录页。"""
-    return FileResponse(str(config.BASE_DIR / "templates" / "login.html"))
+    return _page("login.html")
 
 
 @app.get("/register", include_in_schema=False)
 def register_page():
     """普通客户注册页。"""
-    return FileResponse(str(config.BASE_DIR / "templates" / "register.html"))
+    return _page("register.html")
 
 
 @app.get("/forgot-password", include_in_schema=False)
 def forgot_password_page():
     """密码重置页。"""
-    return FileResponse(str(config.BASE_DIR / "templates" / "forgot_password.html"))
+    return _page("forgot_password.html")
 
 
 @app.get("/profile", include_in_schema=False)
@@ -142,7 +150,7 @@ def profile_page(user: dict | None = Depends(auth.get_current_user)):
     """客户实体档案页；经理与客服工作台由独立页面控制。"""
     if user is None:
         return RedirectResponse("/login", status_code=303)
-    return FileResponse(str(config.BASE_DIR / "templates" / "profile.html"))
+    return _page("profile.html")
 
 
 @app.get("/admin", include_in_schema=False)
@@ -152,7 +160,7 @@ def admin_page(user: dict | None = Depends(auth.get_current_user)):
         return RedirectResponse("/login", status_code=303)
     if user.get("role") != "admin" or not user.get("active", 1):
         raise HTTPException(status_code=403, detail="需要管理员权限")
-    return FileResponse(str(config.BASE_DIR / "templates" / "admin.html"))
+    return _page("admin.html")
 
 
 @app.get("/manager", include_in_schema=False)
@@ -162,7 +170,7 @@ def manager_page(user: dict | None = Depends(auth.get_current_user)):
         return RedirectResponse("/login", status_code=303)
     if user.get("role") != "manager" or not user.get("active", 1):
         raise HTTPException(status_code=403, detail="需要经理权限")
-    return FileResponse(str(config.BASE_DIR / "templates" / "manager.html"))
+    return _page("manager.html")
 
 
 @app.get("/staff", include_in_schema=False)
@@ -172,7 +180,7 @@ def staff_page(user: dict | None = Depends(auth.get_current_user)):
         return RedirectResponse("/login", status_code=303)
     if user.get("role") != "agent" or not user.get("active", 1):
         raise HTTPException(status_code=403, detail="需要客服权限")
-    return FileResponse(str(config.BASE_DIR / "templates" / "staff.html"))
+    return _page("staff.html")
 
 
 # ---------------- 认证 API ----------------
@@ -2197,6 +2205,12 @@ def resolve_escalation(ticket_id: int, payload: ResolveRequest,
 def get_metrics(username: str = Depends(auth.require_manager)):
     """经理仪表盘核心指标。"""
     return metrics.manager_dashboard()
+
+
+@app.get("/api/insights/market")
+def get_market_insights(username: str = Depends(auth.require_manager)):
+    """经理查看基于真实公开电商数据的运营洞察（预计算产物）。"""
+    return insights.load()
 
 
 @app.get("/api/rag/evaluation")

@@ -11,6 +11,7 @@
   3. emotion 不在 负面/中性/正面 之内，按「中性」兜底。
 """
 import logging
+import math
 
 from app import categories, llm
 from prompts import classify as classify_prompt
@@ -39,24 +40,31 @@ def classify(ticket_text: str, history: list | None = None) -> dict:
 
     # confidence 限制到 0~1 之间
     try:
-        confidence = float(result.get("confidence", 0.0))
+        raw_confidence = result.get("confidence", 0.0)
+        confidence = 0.0 if isinstance(raw_confidence, bool) else float(raw_confidence)
     except (TypeError, ValueError):
         confidence = 0.0
-    confidence = max(0.0, min(1.0, confidence))
+    confidence = max(0.0, min(1.0, confidence)) if math.isfinite(confidence) else 0.0
 
     # 情绪兜底：非法值按「中性」处理
     emotion = str(result.get("emotion", "中性")).strip()
     if emotion not in _EMOTIONS:
         emotion = "中性"
     intensity = str(result.get("emotion_intensity", "")).strip()
-    if intensity not in ("normal", "extreme"):
-        intensity = "normal" if emotion == "负面" else ""
-    multi_intent = bool(result.get("multi_intent", False))
+    if emotion != "负面":
+        intensity = ""
+    elif intensity not in ("normal", "extreme"):
+        intensity = "normal"
+    raw_multi_intent = result.get("multi_intent", False)
+    multi_intent = raw_multi_intent is True or (
+        isinstance(raw_multi_intent, str) and raw_multi_intent.strip().lower() == "true"
+    )
 
     # 类别兜底
     if category not in categories.CATEGORIES:
         logger.warning("模型返回了未知类别 %r，已回退为「其他」", category)
         category = "其他"
+        confidence = 0.0
 
     logger.info("分类结果：类别=%s，置信度=%.2f，情绪=%s(%s)，多诉求=%s",
                 category, confidence, emotion, intensity, multi_intent)

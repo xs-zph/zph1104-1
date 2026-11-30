@@ -27,7 +27,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Compile Python sources
-        run: python -m compileall -q app scripts tests
+        run: python -m compileall -q app analysis scripts tests
 
       - name: Run offline router evaluation
         run: python scripts/evaluate_router.py

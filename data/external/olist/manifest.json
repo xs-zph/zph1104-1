@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "Brazilian E-Commerce Public Dataset by Olist",
+    "publisher": "Olist",
+    "homepage": "https://github.com/olist/work-at-olist-data",
+    "kaggle_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "license": "镜像仓库 MIT License；原始 Kaggle 数据集 CC BY-NC-SA 4.0",
+    "license_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "description": "2016-09 至 2018-10 巴西电商平台的脱敏订单、商品、支付和评价数据，由 Olist 公开发布，常用于电商分析和客服体验研究。",
+    "raw_base_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets",
+    "proxy_base_url": "https://gh-proxy.com/",
+    "citation": "Olist, Brazilian E-Commerce Public Dataset (2016-2018)."
+  },
+  "retrieved_at": "2026-11-23T10:36:22Z",
+  "files": [
+    {
+      "name": "olist_orders_dataset.csv",
+      "table": "orders",
+      "description": "订单主表：状态、购买时间、签收时间、预计送达时间",
+      "url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_orders_dataset.csv",
+      "download_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_orders_dataset.csv",
+      "mirror_used": "",
+      "bytes": 17654914,
+      "rows": 99441,
+      "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"
+    },
+    {
+      "name": "olist_order_reviews_dataset.csv",
+      "table": "order_reviews",
+      "description": "订单评价：1-5 分、评价标题/正文、评价时间",
+      "url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_reviews_dataset.csv",
+      "download_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_reviews_dataset.csv",
+      "mirror_used": "",
+      "bytes": 14451670,
+      "rows": 99224,
+      "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7"
+    },
+    {
+      "name": "olist_order_items_dataset.csv",
+      "table": "order_items",
+      "description": "订单商品明细：商品、卖家、单价、运费",
+      "url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_items_dataset.csv",
+      "download_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_items_dataset.csv",
+      "mirror_used": "",
+      "bytes": 15007623,
+      "rows": 112650,
+      "sha256": "4f6abdbbc94036d0df4a76fa0520c072e31a40119d70f7f370fba1e2285d2bcb"
+    },
+    {
+      "name": "olist_products_dataset.csv",
+      "table": "products",
+      "description": "商品主表：品类、重量、尺寸等",
+      "url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_products_dataset.csv",
+      "download_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_products_dataset.csv",
+      "mirror_used": "",
+      "bytes": 2379446,
+      "rows": 32951,
+      "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+    },
+    {
+      "name": "product_category_name_translation.csv",
+      "table": "category_translation",
+      "description": "葡萄牙语商品品类到英语品类的映射",
+      "url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/product_category_name_translation.csv",
+      "download_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/product_category_name_translation.csv",
+      "mirror_used": "",
+      "bytes": 2613,
+      "rows": 71,
+      "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+    },
+    {
+      "name": "olist_customers_dataset.csv",
+      "table": "customers",
+      "description": "客户表：客户编号、城市、州、邮编前缀",
+      "url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_customers_dataset.csv",
+      "download_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_customers_dataset.csv",
+      "mirror_used": "",
+      "bytes": 8562270,
+      "rows": 99441,
+      "sha256": "c26c17f59f3027a6a0dbeb8f1fa373c38f3323ecc84f225a8f4820e5bb288df8"
+    },
+    {
+      "name": "olist_order_payments_dataset.csv",
+      "table": "order_payments",
+      "description": "支付明细：支付方式、分期数、支付金额",
+      "url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_payments_dataset.csv",
+      "download_url": "https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_payments_dataset.csv",
+      "mirror_used": "",
+      "bytes": 5647783,
+      "rows": 103886,
+      "sha256": "61674868ed7b872aac3dcd95bf774448a88f6426b183f21be55f75af021ffdec"
+    }
+  ],
+  "totals": {
+    "files": 7,
+    "bytes": 63706319,
+    "rows": 547664
+  }
+}

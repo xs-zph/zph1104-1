@@ -1,0 +1,6 @@
+# 数据分析模块离线构建依赖。
+# 只在运行 scripts/fetch_market_data.py / build_market_insights.py 和对应测试时需要，
+# 不加入基础 requirements.txt，避免 Vercel 函数包引入 pandas / matplotlib。
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
